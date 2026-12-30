@@ -1,0 +1,61 @@
+/* The colors of the page, each as (light theme, dark theme). To change the look, change them here. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0d1117);
+  --bg2: light-dark(#f6f8fa, #151b23);
+  --ink: light-dark(#1f2328, #f0f6fc);
+  --mut: light-dark(#59636e, #9198a1);
+  --line: light-dark(#d1d9e0, #3d444d);
+  --link: light-dark(#0969da, #4493f8);
+  --green: light-dark(#1f883d, #238636);
+  --green-ink: light-dark(#1a7f37, #3fb950);
+  --red: light-dark(#d1242f, #f85149);
+  --purple: light-dark(#8250df, #ab7df8);
+  --amber: light-dark(#9a6700, #d29922);
+  --add: light-dark(#dafbe1, rgba(46, 160, 67, 0.15));
+  --add-num: light-dark(#aceebb, rgba(63, 185, 80, 0.3));
+  --del: light-dark(#ffebe9, rgba(248, 81, 73, 0.1));
+  --del-num: light-dark(#ffcecb, rgba(248, 81, 73, 0.3));
+  --hunk: light-dark(#ddf4ff, rgba(56, 139, 253, 0.1));
+  --picked: light-dark(#fff8c5, rgba(187, 128, 9, 0.15));
+  --picked-line: light-dark(#fff8c5, rgba(187, 128, 9, 0.25));
+  --picked-option: light-dark(#0969da, #1f6feb);
+  --tooltip: light-dark(#25292e, #3d444d);
+  --merged: light-dark(#8250df, #8957e5);
+
+  /* The kinds of files, chosen by name in the settings (GROUP_COLORS in js/config.js). All grayish; the icon of
+     an added file is a brighter version of them, in css/file-groups.css. */
+  --group-green: light-dark(#5b8d6b, #5f9a72);
+  --group-blue: light-dark(#6a84a3, #6d88ab);
+  --group-yellow: light-dark(#94834f, #a08f5a);
+  --group-purple: light-dark(#8a76a5, #9481b0);
+  --group-gray: light-dark(#818b98, #7d8590);
+
+  /* The repositories, by their position in the tabs. */
+  --repo-0: light-dark(#0969da, #4493f8);
+  --repo-1: light-dark(#bc4c00, #f0883e);
+  --repo-2: light-dark(#1b7c83, #39c5cf);
+  --repo-3: light-dark(#bf3989, #f778ba);
+  --repo-4: light-dark(#8250df, #ab7df8);
+  --repo-5: light-dark(#9a6700, #d29922);
+
+  /* Code in the diffs: GitHub's own. */
+  --code-comment: light-dark(#59636e, #9198a1);
+  --code-constant: light-dark(#0550ae, #79c0ff);
+  --code-function: light-dark(#6639ba, #d2a8ff);
+  --code-tag: light-dark(#0550ae, #7ee787);
+  --code-keyword: light-dark(#cf222e, #ff7b72);
+  --code-string: light-dark(#0a3069, #a5d6ff);
+  --code-plain: light-dark(#1f2328, #f0f6fc);
+  --code-variable: light-dark(#953800, #ffa657);
+  --code-escape: light-dark(#116329, #7ee787);
+  --code-list: light-dark(#3b2300, #f2cc60);
+  --code-heading: light-dark(#0550ae, #1f6feb);
+  --code-error: light-dark(#82071e, #f85149);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

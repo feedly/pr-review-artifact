@@ -1,0 +1,65 @@
+.cp-box {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.cp-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--line);
+  border-radius: 6px 6px 0 0;
+}
+.cp-tabs button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--mut);
+  min-height: 36px;
+}
+.cp-tabs button[aria-selected="true"] {
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 6px 6px 0 0;
+}
+.cp-tools {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline-start: auto;
+  padding-inline-end: 4px;
+}
+.cp-box textarea,
+.cp-preview {
+  display: block;
+  min-height: 110px;
+  margin: 8px;
+  width: calc(100% - 16px);
+}
+.cp-box textarea {
+  field-sizing: content;
+  max-height: 60vh;
+}
+.cp-box.previewing textarea,
+.cp-box.previewing .cp-tools,
+.cp-box:not(.previewing) .cp-preview {
+  display: none;
+}
+/* A reply is one line until it is clicked. */
+.cp-box:has(.reply:placeholder-shown):not(:focus-within, .previewing) {
+  border-color: transparent;
+}
+.cp-box:has(.reply:placeholder-shown):not(:focus-within, .previewing) .cp-bar {
+  display: none;
+}
+.cp-box:has(.reply:placeholder-shown):not(:focus-within, .previewing) .reply {
+  height: 34px;
+  min-height: 34px;
+  margin: 0;
+  width: 100%;
+}
+/* Nothing to polish yet. */
+.cp-box:has(textarea:placeholder-shown) ~ :is(.cp-btns, .tf-btns) .polish {
+  display: none;
+}

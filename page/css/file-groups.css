@@ -1,0 +1,121 @@
+/* --gc is the color of a file's kind (js/file-groups.js), from css/colors.css. Nothing here applies without it. */
+.tr-dir[style*="--gc"] > svg {
+  color: var(--gc);
+}
+/* A deleted file stays red: it is what matters most about it. */
+.tr-row[style*="--gc"] .tr-i:not(.bad) svg {
+  color: var(--gc);
+}
+/* An added file is brighter than a changed one, in whatever color its kind has. */
+.tr-row[style*="--gc"] .tr-i.ok svg {
+  color: light-dark(
+    oklch(from var(--gc) calc(l - 0.04) calc(c * 2) h),
+    oklch(from var(--gc) calc(l + 0.12) calc(c * 1.8) h)
+  );
+}
+.fh[style*="--gc"]::after {
+  border-inline-start: 3px solid var(--gc);
+}
+.aside .fh .path {
+  color: var(--mut);
+}
+.f-kind {
+  flex: none;
+  padding: 0 7px;
+  border: 1px solid color-mix(in srgb, var(--gc, var(--mut)) 45%, transparent);
+  border-radius: 2em;
+  color: var(--gc, var(--mut));
+  font-size: 11px;
+  line-height: 18px;
+}
+.tr-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.tr-kinds button {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 24px;
+  padding: 1px 8px;
+  border-radius: 2em;
+  background: none;
+  color: var(--mut);
+  font-size: 12px;
+}
+.tr-kinds button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--bg2);
+}
+.tr-kinds i {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--gc, var(--mut));
+  border-radius: 50%;
+}
+.tr-kinds button[aria-pressed="true"] i {
+  background: var(--gc, var(--mut));
+}
+.ge {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.ge .re-list li {
+  gap: 10px;
+  padding-block: 4px;
+}
+.ge-swatch svg {
+  display: block;
+  color: var(--gc);
+}
+.ge input:not([type="checkbox"]),
+.ge select {
+  height: 28px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+}
+.ge-name {
+  width: 130px;
+}
+.ge-paths {
+  flex: 1;
+}
+.ge label {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+}
+.ge-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+.ge-foot button {
+  min-height: 28px;
+  padding: 2px 10px;
+  font-size: 12px;
+}
+.ge .re-error {
+  color: var(--red);
+  font-size: 12px;
+}
+@media (max-width: 700px) {
+  .ge .re-list li {
+    flex-wrap: wrap;
+  }
+  .ge-paths {
+    flex-basis: 100%;
+    order: 1;
+  }
+}

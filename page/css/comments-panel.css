@@ -1,0 +1,118 @@
+:root {
+  --cw: clamp(280px, var(--comments-width, 380px), 50vw);
+}
+.comments {
+  position: fixed;
+  inset-block: var(--clip-height, 0px) 0;
+  inset-inline-end: 0;
+  z-index: 7;
+  width: min(var(--cw), 100vw);
+  display: flex;
+  flex-direction: column;
+  border-inline-start: 1px solid var(--line);
+  background: var(--bg);
+}
+.comments[hidden] {
+  display: none;
+}
+.with-comments {
+  padding-inline-end: var(--cw);
+}
+.with-comments .stick {
+  inset-inline-end: var(--cw);
+}
+.cs-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 6px 16px;
+}
+.cs-h h3 {
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+}
+.cs-f {
+  display: flex;
+  gap: 4px;
+  padding: 0 16px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.cs-f button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  font-size: 13px;
+  border-color: transparent;
+  background: none;
+  color: var(--mut);
+}
+.cs-f button[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--line);
+  background: var(--bg2);
+}
+.cs-list {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+}
+.cs-list .rthread {
+  margin: 0 0 12px;
+}
+.cs-list .d td.c {
+  white-space: pre-wrap;
+  word-break: break-all;
+  /* Wrapped lines start under the code, not under its sign. */
+  padding-inline-start: calc(8px + 1.2em);
+  text-indent: -1.2em;
+}
+.cs-list .sg {
+  text-indent: 0;
+}
+.cs-none {
+  padding: 24px 8px;
+  text-align: center;
+}
+.comments-toggle {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.comments-toggle[aria-expanded="true"] {
+  color: var(--link);
+}
+.rt-h .outdated {
+  flex: none;
+}
+.rt-jump {
+  flex: none;
+  margin-block: -4px;
+  margin-inline-start: auto;
+}
+#files .flash {
+  animation: flash 1.6s ease-out;
+}
+@keyframes flash {
+  0%,
+  40% {
+    box-shadow: 0 0 0 3px var(--link);
+  }
+}
+@media (max-width: 1100px) {
+  :root {
+    --cw: clamp(280px, var(--comments-width, 380px), 100vw);
+  }
+  .comments {
+    box-shadow: -8px 0 24px rgba(1, 4, 9, 0.4);
+  }
+  .with-comments {
+    padding-inline-end: 0;
+  }
+  .with-comments .stick {
+    inset-inline-end: 0;
+  }
+}

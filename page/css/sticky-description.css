@@ -1,0 +1,126 @@
+.stick {
+  position: fixed;
+  top: var(--clip-height, 0px);
+  inset-inline: 0;
+  z-index: 6;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+.stick-in {
+  max-width: 1280px;
+  margin: auto;
+  padding: 8px 16px;
+  display: flex;
+  gap: 8px;
+  align-items: start;
+}
+.stick-main {
+  flex: 1;
+}
+.stick-bar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 0 0 4px 20px;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.stick-bar .back {
+  margin: 0 auto 0 0;
+  font-size: inherit;
+}
+.stick-bar span {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.stick-bar svg {
+  width: 12px;
+  height: 12px;
+}
+.stick-head {
+  cursor: pointer;
+  border-radius: 6px;
+}
+.stick-head:hover .tt,
+.stick-head:hover .peek {
+  color: var(--link);
+}
+.stick .t {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.stick .caret {
+  color: var(--mut);
+  width: 12px;
+  flex: none;
+  transition: transform 0.15s;
+}
+.stick-head[aria-expanded="true"] .caret {
+  transform: rotate(90deg);
+}
+.stick .tt {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.peek {
+  color: var(--mut);
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 4px 0 0 20px;
+}
+.stick .full {
+  max-height: 55vh;
+  overflow: auto;
+  padding: 10px 0 4px 20px;
+  contain: paint;
+  animation: drop 0.15s ease-out;
+}
+.fold {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  min-height: 26px;
+  padding: 2px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--mut);
+  font-size: 12px;
+}
+.fold:hover {
+  color: var(--link);
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stick .full {
+    animation: none;
+  }
+  .stick .caret {
+    transition: none;
+  }
+}
+/* Only the files: see js/views/full-review.js. */
+.full-review .stick {
+  display: none;
+}
+.full-review .rb {
+  position: relative;
+}
+.full-review .tree {
+  max-height: calc(100vh - var(--sh) - var(--fh));
+}

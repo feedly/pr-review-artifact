@@ -1,0 +1,205 @@
+.back {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.dt h2 {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 400;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.dt h2 span {
+  color: var(--mut);
+}
+.state {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  background: var(--green);
+  color: #fff;
+  border-radius: 2em;
+  padding: 4px 12px;
+  font-weight: 500;
+  margin-inline-end: 8px;
+}
+.state.draft-s {
+  background: var(--mut);
+}
+.sub {
+  color: var(--mut);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.ref {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  background: var(--hunk);
+  color: var(--link);
+  padding: 1px 6px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-template-rows: auto auto 1fr;
+  column-gap: 24px;
+}
+.side {
+  grid-area: 1 / 2 / span 3;
+}
+/* With the file list, the files take the full width, under the sidebar too. */
+.with-tree .side {
+  grid-row: 1;
+}
+.with-tree .files-area {
+  grid-area: 2 / 1 / auto / -1;
+}
+.merge-end {
+  grid-area: 3 / 1;
+}
+.with-tree .merge-end {
+  grid-column-end: -1;
+}
+.cols:not(.with-tree) + .rb {
+  margin-inline-end: 264px;
+}
+@media (max-width: 900px) {
+  .cols {
+    display: block;
+  }
+  .side {
+    margin-top: 24px;
+  }
+  .cols:not(.with-tree) + .rb {
+    margin-inline-end: 0;
+  }
+}
+.side {
+  font-size: 12px;
+  color: var(--mut);
+}
+.side h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--mut);
+}
+.side section {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.side .who {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--ink);
+  font-size: 13px;
+  margin: 8px 0;
+}
+.side .who .av {
+  width: 28px;
+  height: 28px;
+}
+.side .who .bdg {
+  margin-inline-start: auto;
+}
+.verdict {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 2px 0 12px;
+  font-size: 13px;
+}
+.verdict b {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+}
+.tline {
+  position: relative;
+}
+.tline::before {
+  content: "";
+  position: absolute;
+  left: 67px;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background: var(--line);
+}
+.cmt {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.cmt .av,
+.evt .av {
+  width: 40px;
+  height: 40px;
+}
+.evt {
+  display: grid;
+  grid-template-columns: 40px 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+  color: var(--mut);
+}
+.evt b {
+  color: var(--ink);
+}
+.evb {
+  margin: -6px 0 16px 52px;
+}
+.tline > :last-child {
+  margin-bottom: 0;
+}
+.box {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  position: relative;
+}
+.box-h {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 14px;
+  color: var(--mut);
+  border-radius: 6px 6px 0 0;
+}
+.box-h b {
+  color: var(--ink);
+}
+.box-b {
+  padding: 12px 14px;
+  contain: paint;
+  overflow: auto;
+}
+h3 {
+  font-size: 16px;
+  margin: 28px 0 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+h3 .mut {
+  font-weight: 400;
+  color: var(--mut);
+  font-size: 13px;
+}
+h3 button {
+  margin-inline-start: auto;
+  font-size: 12px;
+  min-height: 28px;
+  padding: 2px 10px;
+}

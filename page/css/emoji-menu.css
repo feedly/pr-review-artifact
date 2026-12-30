@@ -1,0 +1,32 @@
+.emoji-menu {
+  position: fixed;
+  z-index: 9;
+  min-width: 180px;
+  max-width: calc(100vw - 16px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  box-shadow: 0 8px 24px rgba(1, 4, 9, 0.4);
+  font-size: 13px;
+}
+.emoji-menu > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.emoji-menu > div + div {
+  border-top: 1px solid var(--line);
+}
+.emoji-menu > div:hover {
+  background: var(--bg2);
+}
+.emoji-menu > [aria-selected="true"] {
+  background: var(--picked-option);
+  color: #fff;
+}
+.emoji-menu span {
+  font-size: 16px;
+}

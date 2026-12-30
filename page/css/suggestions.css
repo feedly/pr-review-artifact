@@ -1,0 +1,33 @@
+/* Under a suggested change (js/views/suggestion.js); the change itself is styled in the comment's shadow root. */
+.sg-foot {
+  padding: 8px;
+  border-top: 1px solid var(--line);
+  text-align: end;
+}
+.sg-form {
+  display: grid;
+  gap: 8px;
+  text-align: start;
+}
+.sg-form textarea {
+  field-sizing: content;
+  min-height: 56px;
+  max-height: 40vh;
+}
+.sg-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.sg-btns > .mut {
+  flex: 1 1 200px;
+  font-size: 12px;
+}
+.sg-form input {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: 14px;
+}

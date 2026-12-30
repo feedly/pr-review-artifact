@@ -1,0 +1,65 @@
+.mut {
+  color: var(--mut);
+}
+.ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--link);
+  border-radius: 6px;
+  padding: 5px 14px;
+  min-height: 32px;
+  background: none;
+  color: var(--link);
+  font-weight: 500;
+}
+.ask-note {
+  color: var(--mut);
+  font-size: 13px;
+  margin-inline-end: auto;
+}
+.ask:hover {
+  text-decoration: none;
+  filter: brightness(1.12);
+}
+.sz {
+  flex: none;
+  width: 28px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 4px;
+  line-height: 18px;
+  border: 1px solid;
+}
+.sz-xs,
+.sz-s {
+  color: var(--green-ink);
+  border-color: currentColor;
+}
+.sz-m {
+  color: var(--amber);
+  border-color: currentColor;
+}
+.sz-l,
+.sz-xl {
+  color: var(--red);
+  border-color: currentColor;
+}
+.bars {
+  display: inline-flex;
+  gap: 1px;
+  vertical-align: -1px;
+}
+.bars i {
+  width: 8px;
+  height: 8px;
+  background: var(--line);
+  display: inline-block;
+}
+.bars i.g {
+  background: var(--green-ink);
+}
+.bars i.r {
+  background: var(--red);
+}

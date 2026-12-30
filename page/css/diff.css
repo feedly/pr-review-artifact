@@ -1,0 +1,315 @@
+.file {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+.fh {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  position: sticky;
+  /* Its top border is drawn 1px above it, and has to stay clear of the bar. */
+  top: calc(var(--sh, 0px) + var(--fh) + 1px);
+  z-index: 2;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+/* Drawn over the file's own border and, under it, a square of the page's color: while the header sticks, neither
+   the code nor the border below shows around its rounded corners. */
+.fh::before,
+.fh::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+}
+.fh::before {
+  z-index: -2;
+  background: var(--bg);
+}
+.fh::after {
+  z-index: -1;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 6px 6px 0 0;
+}
+.file.closed .fh::after {
+  border-radius: 6px;
+}
+.fh .path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: rtl;
+  text-align: left;
+}
+.fh .chev {
+  width: 12px;
+  color: var(--mut);
+}
+.diff {
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+}
+.file.closed .diff {
+  display: none;
+}
+table.d {
+  border-collapse: collapse;
+  width: 100%;
+  font: 12px/20px ui-monospace, SFMono-Regular, Menlo, monospace;
+  tab-size: 4;
+}
+.d td {
+  padding: 0 8px;
+  vertical-align: top;
+}
+.d td.n {
+  width: 1%;
+  min-width: 44px;
+  text-align: end;
+  color: var(--mut);
+  user-select: none;
+  position: relative;
+}
+.d td.c {
+  white-space: pre;
+  width: 100%;
+}
+.d .sg {
+  user-select: none;
+  display: inline-block;
+  width: 1.2em;
+  color: var(--mut);
+}
+.d tr.a td,
+.d td.a {
+  background: var(--add);
+}
+.d tr.a td.n,
+.d td.n.a {
+  background: var(--add-num);
+}
+.d tr.r td,
+.d td.r {
+  background: var(--del);
+}
+.d tr.r td.n,
+.d td.n.r {
+  background: var(--del-num);
+}
+.d tr.h td {
+  background: var(--hunk);
+  color: var(--mut);
+}
+.d tr.h td.ex {
+  padding: 0;
+  background: color-mix(in srgb, var(--link) 25%, var(--bg));
+}
+.expand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--mut);
+}
+.expand:is(:hover, :focus-visible) {
+  background: var(--picked-option);
+  color: #fff;
+}
+.expand:disabled {
+  cursor: progress;
+}
+.d tr.ln:hover td.n2 .plus,
+.halves tr:has([data-half="left"]:hover) [data-half="left"] .plus,
+.halves tr:has([data-half="right"]:hover) [data-half="right"] .plus {
+  display: block;
+}
+.plus {
+  display: none;
+  position: absolute;
+  inset-inline-end: -10px;
+  top: 1px;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 6px;
+  background: var(--link);
+  color: #fff;
+  border: 0;
+  font-weight: 700;
+  line-height: 18px;
+  z-index: 1;
+}
+.d:not(.halves) tr.ln:focus-within .plus {
+  display: block;
+}
+.d tr.x td {
+  background: var(--bg);
+  white-space: normal;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  padding: 8px 12px;
+  border-block: 1px solid var(--line);
+}
+.thread {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  max-width: 760px;
+  margin: 4px 0;
+  background: var(--bg);
+}
+.thread .tc {
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+.thread .tc:first-child {
+  border-top: 0;
+}
+.thread .tc .h {
+  color: var(--mut);
+  font-size: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.pending-c {
+  border-color: var(--amber);
+}
+.omit {
+  padding: 14px;
+  color: var(--mut);
+  text-align: center;
+}
+.file {
+  scroll-margin-top: calc(var(--sh, 0px) + var(--fh));
+}
+.files-area {
+  --fh: 48px;
+}
+#files-head {
+  position: sticky;
+  top: var(--sh, 0px);
+  z-index: 3;
+  height: var(--fh);
+  margin: 16px 0 0;
+  background: var(--bg);
+  /* Under the sticky description, so no line of code shows between the two. */
+  box-shadow: 0 -4px 0 var(--bg);
+  scroll-margin-top: var(--sh, 0px);
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+#files-head > .mut {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#full-review {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 8px;
+}
+#files-head button {
+  flex: none;
+  margin: 0;
+}
+.dview {
+  display: flex;
+  flex: none;
+}
+.dview button {
+  color: var(--mut);
+  background: none;
+}
+.dview button:first-child {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.dview button:last-child {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-inline-start: 0;
+}
+.dview button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--bg2);
+}
+.fstat {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.viewed {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+  background: none;
+}
+.viewed[aria-pressed="true"] {
+  color: var(--link);
+}
+.vbox {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--mut);
+  border-radius: 3px;
+  display: inline-flex;
+}
+.viewed[aria-pressed="true"] .vbox {
+  background: var(--link);
+  border-color: var(--link);
+  color: #fff;
+}
+.vbox svg {
+  width: 12px;
+  height: 12px;
+}
+.vdot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.d.halves {
+  table-layout: fixed;
+}
+.halves col.cn {
+  width: 48px;
+}
+.d.halves td:is(.n, .c) {
+  width: auto;
+  min-width: 0;
+}
+.d.halves tr.ln td.c {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  /* Wrapped lines start under the code, not under its sign. */
+  padding-inline-start: calc(8px + 1.2em);
+  text-indent: -1.2em;
+}
+.halves .sg {
+  text-indent: 0;
+}
+.halves td.none {
+  background: var(--bg2);
+}
+.halves tr.ln td:nth-child(3),
+.halves tr.x td:nth-child(2) {
+  border-inline-start: 1px solid var(--line);
+}
+[data-selecting="left"] .halves [data-half="right"],
+[data-selecting="right"] .halves [data-half="left"] {
+  user-select: none;
+}

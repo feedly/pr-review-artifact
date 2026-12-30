@@ -1,0 +1,35 @@
+.toast {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 14px;
+  border-radius: 6px;
+  z-index: 9;
+  max-width: 420px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.toast a {
+  color: inherit;
+  text-decoration: underline;
+}
+.spin {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--mut);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: s 0.8s linear infinite;
+}
+@keyframes s {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

@@ -1,0 +1,57 @@
+/* The code's colors, by GitHub's class names. Also loaded in the shadow roots of the comments. */
+.pl-c {
+  color: var(--code-comment);
+}
+.pl-c1,
+.pl-s .pl-v {
+  color: var(--code-constant);
+}
+.pl-e,
+.pl-en,
+.pl-mdr {
+  color: var(--code-function);
+}
+.pl-ent {
+  color: var(--code-tag);
+}
+.pl-k {
+  color: var(--code-keyword);
+}
+.pl-s,
+.pl-pds,
+.pl-sr,
+.pl-corl {
+  color: var(--code-string);
+}
+.pl-smi,
+.pl-s .pl-s1,
+.pl-s .pl-pse .pl-s1 {
+  color: var(--code-plain);
+}
+.pl-v,
+.pl-smw,
+.pl-mc {
+  color: var(--code-variable);
+}
+.pl-sr .pl-cce {
+  color: var(--code-escape);
+  font-weight: bold;
+}
+.pl-ml {
+  color: var(--code-list);
+}
+.pl-mh,
+.pl-mh .pl-en,
+.pl-ms {
+  color: var(--code-heading);
+  font-weight: bold;
+}
+.pl-mb {
+  font-weight: bold;
+}
+.pl-mi {
+  font-style: italic;
+}
+.pl-bu {
+  color: var(--code-error);
+}

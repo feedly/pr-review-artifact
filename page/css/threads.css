@@ -1,0 +1,152 @@
+.fcomments {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.raw {
+  white-space: pre-wrap;
+}
+.when-l {
+  color: inherit;
+}
+.thread .tc > [data-html] {
+  margin-top: 6px;
+}
+.tf {
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--bg2);
+  border-radius: 0 0 6px 6px;
+}
+.tf-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.tf-btns button {
+  font-size: 12px;
+  min-height: 28px;
+  padding: 2px 10px;
+}
+.tf-btns .primary {
+  margin-inline-start: auto;
+}
+.resolved {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 12px;
+  color: var(--mut);
+  font-size: 12px;
+}
+.resolved svg {
+  color: var(--purple);
+}
+.d .resolved,
+.fcomments .resolved {
+  max-width: 760px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.thread > .resolved {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.composer {
+  max-width: 760px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 10px;
+  margin: 4px 0;
+}
+.cp-h {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.cp-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.grow {
+  flex: 1;
+}
+.dragging {
+  user-select: none;
+  cursor: row-resize;
+}
+.dragging .plus {
+  pointer-events: none;
+}
+.d tr.ln.sel td,
+.d td.sel.sel {
+  background: var(--picked-line);
+}
+.d tr.ln.sel td.n2,
+.d td.n.sel {
+  box-shadow: inset -2px 0 var(--link);
+}
+.d tr.x.sel-x td:has(.composer) {
+  background: var(--picked);
+}
+.hl-menu {
+  position: fixed;
+  z-index: 8;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg2);
+  box-shadow: 0 8px 24px rgba(1, 4, 9, 0.4);
+  animation: hl-in 0.12s ease-out;
+}
+@keyframes hl-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+/* The tip pointing at the highlight, at --arrow from the left. */
+.hl-menu::after {
+  content: "";
+  position: absolute;
+  left: clamp(12px, var(--arrow), 100% - 12px);
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  margin-inline-start: -4px;
+  border: solid var(--line);
+  border-width: 0 1px 1px 0;
+  background: var(--bg2);
+  transform: rotate(45deg);
+}
+.hl-menu.below::after {
+  top: -5px;
+  bottom: auto;
+  border-width: 1px 0 0 1px;
+}
+.hl-menu[hidden] {
+  display: none;
+}
+.hl-menu button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  font-size: 12px;
+  border-color: transparent;
+  background: none;
+}
+.hl-menu button:first-child {
+  color: var(--link);
+}
+.hl-menu button:hover {
+  background: var(--hunk);
+}

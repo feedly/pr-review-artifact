@@ -1,0 +1,62 @@
+.c-more {
+  min-height: 24px;
+  padding: 2px 6px;
+}
+.tc .c-more {
+  margin-block: -4px;
+  margin-inline-start: auto;
+}
+.box > .c-more,
+.box-h .c-more {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 8px;
+  z-index: 1;
+}
+.box:not(:has(> .box-h)) > .box-b {
+  padding-inline-end: 44px;
+}
+.c-menu {
+  position: fixed;
+  z-index: 8;
+  min-width: 170px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg2);
+  box-shadow: 0 8px 24px rgba(1, 4, 9, 0.4);
+}
+.c-menu button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 4px 8px;
+  border-color: transparent;
+  background: none;
+  font-weight: 400;
+}
+.c-menu button:not(.danger) svg {
+  color: var(--mut);
+}
+.c-menu button:hover {
+  background: var(--hunk);
+}
+.c-menu hr {
+  margin: 6px -6px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.c-menu p {
+  margin: 4px 8px 8px;
+  font-size: 13px;
+}
+.tc .editor {
+  margin-top: 8px;
+}
+.ed-btns {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}

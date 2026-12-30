@@ -1,0 +1,24 @@
+.chat {
+  display: inline-flex;
+  flex: none;
+}
+.chat:empty {
+  display: none;
+}
+#files-head .chat-b {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 8px;
+}
+.chat-l {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.chat-l svg {
+  width: 14px;
+  height: 14px;
+}
+.topline .chat {
+  margin-inline-start: auto;
+}

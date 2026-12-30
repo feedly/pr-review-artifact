@@ -1,0 +1,80 @@
+/* Over the whole width, and always in view: someone who copied a link is about to look for it. */
+.clip {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 8;
+  border-bottom: 2px solid var(--amber);
+  /* --picked lets what is behind show through. */
+  background: linear-gradient(var(--picked), var(--picked)), var(--bg2);
+  animation: clip-down 0.2s ease-out;
+}
+@keyframes clip-down {
+  from {
+    transform: translateY(-100%);
+  }
+}
+.clip[hidden] {
+  display: none;
+}
+.clip-in {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: 1280px;
+  margin: auto;
+  padding: 8px 16px;
+}
+.clip-tag {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  font-weight: 600;
+  color: var(--amber);
+}
+.clip-t {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.clip .av,
+.clip .sicon,
+.clip-n,
+.clip-btns,
+.clip .bare {
+  flex: none;
+}
+.clip-btns {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-inline-start: auto;
+}
+.clip-claude {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding-inline: 10px;
+}
+.clip-go {
+  padding: 4px 14px;
+  border-radius: 6px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  .clip-tag,
+  .clip-n,
+  .clip-claude span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clip {
+    animation: none;
+  }
+}

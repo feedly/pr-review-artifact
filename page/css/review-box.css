@@ -1,0 +1,70 @@
+.rv-btns {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+}
+#files-head .quick {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+}
+.rv-done {
+  display: flex;
+}
+.rv-done .bdg {
+  width: 28px;
+  height: 28px;
+}
+#review-toggle {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding-inline: 8px;
+}
+#review-toggle[aria-expanded="true"] {
+  color: var(--link);
+}
+/* Takes no room: the box hangs from it, over the files. */
+.rv-place {
+  position: sticky;
+  top: calc(var(--sh, 0px) + var(--fh));
+  z-index: 4;
+  height: 0;
+}
+.rv-place .rb {
+  position: absolute;
+  inset-block: 4px auto;
+  inset-inline-end: 0;
+  width: min(720px, 100%);
+  margin: 0;
+  background: none;
+}
+.rv-place .rb .rb-in {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(1, 4, 9, 0.5);
+}
+.rv-place .rb .rb-text {
+  position: static;
+  padding: 0 0 10px;
+  border: 0;
+  box-shadow: none;
+  opacity: 1;
+  pointer-events: auto;
+}
+.rv-place .rb .cp-box textarea {
+  min-height: 120px;
+}
+.rv-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.rv-h h3 {
+  margin: 0;
+  font-size: 14px;
+}

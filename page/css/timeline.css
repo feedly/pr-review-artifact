@@ -1,0 +1,227 @@
+.topline {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 32px;
+  margin-bottom: 8px;
+}
+.topline .back {
+  margin: 0;
+  flex: none;
+}
+.bare {
+  min-height: 28px;
+  padding: 4px 6px;
+  border-color: transparent;
+  background: none;
+  color: var(--mut);
+  display: inline-flex;
+  align-items: center;
+}
+.bare:hover {
+  color: var(--link);
+}
+.linkish {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-weight: 400;
+}
+.linkish:hover {
+  text-decoration: underline;
+}
+.small {
+  min-height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+.end {
+  margin-inline-start: auto;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.bot,
+.verified,
+.outdated {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 2em;
+  padding: 0 6px;
+  margin-inline-start: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--mut);
+}
+.verified {
+  color: var(--green-ink);
+}
+.outdated {
+  color: var(--amber);
+  border-color: currentColor;
+}
+.evt.small-e {
+  align-items: start;
+}
+.evt.small-e > div {
+  padding-top: 5px;
+  overflow-wrap: anywhere;
+}
+.evt.small-e .av.s {
+  width: 20px;
+  height: 20px;
+}
+.evt.small-e .av.xs {
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 0;
+}
+.evt.small-e .av.xs + .av.xs {
+  margin-inline-start: -6px;
+}
+.evt .lbl {
+  margin-inline-start: 0;
+}
+.bdg.merged-b {
+  background: var(--merged);
+  color: #fff;
+}
+.commit {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.commit > span {
+  flex: none;
+}
+.commit-t,
+.sha {
+  font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--mut);
+}
+.commit-t {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sha {
+  flex: none;
+}
+.linked {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 4px;
+}
+.linked a {
+  flex: 1;
+  color: var(--ink);
+  font-weight: 600;
+}
+.linked a .mut {
+  font-weight: 400;
+}
+.state.mini-s {
+  flex: none;
+  padding: 1px 10px;
+  margin: 0;
+  font-size: 12px;
+}
+.rthread {
+  margin-top: 0;
+}
+.rthread .thread {
+  border: 0;
+  max-width: none;
+  margin: 0;
+}
+.rt-h {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+.rt-h .path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: rtl;
+  text-align: left;
+}
+.rt-h .mut {
+  flex: none;
+}
+.rt-code {
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+.reacts {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.box > .reacts {
+  padding: 0 14px 12px;
+}
+.tc .reacts {
+  margin-top: 8px;
+}
+.react-add,
+.react {
+  min-height: 26px;
+  border-radius: 2em;
+  padding: 0 8px;
+  font-size: 12px;
+  line-height: 24px;
+  background: none;
+  color: var(--mut);
+}
+.react-add {
+  width: 26px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg2);
+}
+.react[aria-pressed="true"] {
+  border-color: var(--link);
+  background: var(--hunk);
+  color: var(--link);
+}
+.react-pop {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: 0 6px 18px rgba(1, 4, 9, 0.35);
+}
+.react-pop button {
+  min-height: 30px;
+  width: 32px;
+  padding: 0;
+  border-color: transparent;
+  background: none;
+  font-size: 16px;
+}
+.react-pop button:hover {
+  background: var(--hunk);
+}
+.react-pop button[aria-pressed="true"] {
+  border-color: var(--link);
+}
