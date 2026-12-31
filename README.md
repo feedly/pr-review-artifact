@@ -6,9 +6,9 @@ Review GitHub pull requests in a page that lives in the Claude desktop app: fewe
 
 It is a Claude artifact with most of GitHub's review experience, in sync with GitHub. A small server on your own computer calls GitHub with your `gh` login.
 
-[Install it](#install) · [What you still need GitHub for](#limits) · [Change it](#the-two-skills)
+[Watch the demo](https://youtu.be/0CzLWgzsc4E) · [Install it](#install) · [What you still need GitHub for](#limits) · [Change it](#the-two-skills)
 
-![The three ideas: optimized for your attention, connected to Claude, customizable to your liking. Then what makes it work: two skills, a server and links.](docs/overview.webp)
+[![Watch the 6-minute demo. The three ideas: optimized for your attention, connected to Claude, customizable to your liking. Then what makes it work: two skills, a server and links.](docs/overview.webp)](https://youtu.be/0CzLWgzsc4E)
 
 ## 1. Optimized for your attention
 
