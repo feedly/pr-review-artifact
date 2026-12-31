@@ -18,6 +18,9 @@ When you review pull requests every day, the small things add up.
 
 - **One page.** The description, then the code: you just scroll, with no tabs.
 - **Approve in one click.** The button is always in view. On GitHub, it takes four clicks, even for a typo.
+
+![The list of pull requests: the repositories are one click apart at the top, the small pull requests can be approved from the list, and faces show who wrote and who reviewed each one.](docs/list-access.webp)
+
 - **Big or small, at a glance.** The list shows sizes from XS to XL. Approve the small ones without opening them; the large ones ask you to confirm.
 - **No waiting.** A pull request you already opened shows at once, then updates by itself. Handy when you go back and forth between two of them.
 - **Less is more.** Only what a review needs is on the page.
@@ -29,9 +32,15 @@ You write your pull requests with Claude. Now you review them there too.
 ![A highlighted line of code, sent with Ask Claude Code to a session that already has the context.](docs/ask-claude.webp)
 
 - **Highlight and ask.** Pick some code, a sentence of the description or a comment, and click Ask Claude Code. It opens in your local clone, with the pull request, the file and the lines.
+
+![The Claude icon on a file opens it in Claude, next to the chat.](docs/file-viewer.webp)
+
+- **Open a file in Claude.** Read the changes beside the chat, and ask as you go.
+
+![A line, a comment and a file, all sent to the same Claude session.](docs/same-session.webp)
+
 - **It remembers.** Your next question on the same pull request goes to the same session.
 - **Back to the session that wrote it.** A Claude icon takes you to the local session that opened the pull request.
-- **Open a file in Claude.** Read the changes beside the chat, and ask as you go.
 - **Polish a comment before you send it.** Claude makes your draft shorter and clearer, and tells you if you missed something.
 
 ## 3. Customizable to your liking
