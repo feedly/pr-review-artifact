@@ -32,8 +32,10 @@ import {
   notificationById,
   repoOf,
   st,
+  supportedSearch,
 } from "./state.js";
 import { reloadShown } from "./live.js";
+import { loadMoreFound, searchPulls } from "./search.js";
 import { refreshPolished } from "./polish.js";
 import { openFromNotification, openPr, readHash } from "./router.js";
 import {
@@ -113,7 +115,7 @@ export function listenToPageEvents() {
       return;
     }
     if (t.id === "load-older") {
-      loadOlderPulls();
+      supportedSearch() ? loadMoreFound() : loadOlderPulls();
       return;
     }
     if (t.hasAttribute("data-ask")) {
@@ -176,6 +178,7 @@ export function listenToPageEvents() {
     if (t.dataset.filter) {
       st.filter = t.dataset.filter;
       store.set("filter", st.filter);
+      searchPulls();
       renderList();
       return;
     }
@@ -306,7 +309,11 @@ export function listenToPageEvents() {
     }
     if (e.target.id === "q") {
       st.query = e.target.value;
-      st.section === "notifications" ? renderNotifications() : renderList();
+      if (st.section === "notifications") renderNotifications();
+      else {
+        searchPulls();
+        renderList();
+      }
     }
     if (e.target.id === "review-text" && st.view)
       store.set(draftKey("review"), e.target.value);

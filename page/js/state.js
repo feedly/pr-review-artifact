@@ -36,6 +36,7 @@ export const st = {
   query: "",
   lists: {}, // repo -> {data, at, loading, error}
   older: {}, // list key -> {pages, endCursor, loading, error}: the pages after the newest one
+  search: null, // {key, repo, state, query, pages, counts, endCursor, loading, error, isUnsupported}, see js/search.js
   details: {}, // "repo#n" -> {data, at, loading, error}
   listState: store.get("list-state", "open"), // "open" or "closed" (merged included)
   density: store.get("density", "comfortable"), // or "compact"
@@ -89,6 +90,23 @@ export function emptyPullState() {
 }
 export const listKey = (repo, state = st.listState) =>
   state === "open" ? repo : `${repo}:${state}`;
+// What a search depends on, or null when nothing is searched for.
+export const searchKey = () =>
+  st.query.trim() &&
+  JSON.stringify([
+    listKey(repoOf(st.repoKey).repo),
+    activeFilter(),
+    st.query.trim(),
+  ]);
+// The search for what is typed now: an earlier one doesn't count.
+export const currentSearch = () =>
+  st.search && st.search.key === searchKey() ? st.search : null;
+// The same, unless the server is too old to search.
+export const supportedSearch = () =>
+  currentSearch()?.isUnsupported ? null : currentSearch();
+// Nothing is left to review on closed pull requests, so that filter only applies to the open ones.
+export const activeFilter = () =>
+  st.listState === "closed" && st.filter === "todo" ? "all" : st.filter;
 // The only writer of REPOS: other modules read it as a live import binding.
 export function setRepos(names) {
   REPOS = toRepos(names);
@@ -156,8 +174,10 @@ export function loadedPulls(key) {
   ].sort((left, right) => right.number - left.number);
 }
 export function pullFromLists(repo, number) {
+  const found = st.search?.repo === repo ? st.search.pages.flat() : [];
   return ["open", "closed"]
     .flatMap((state) => loadedPulls(listKey(repo, state)))
+    .concat(found)
     .find((p) => p.number === number);
 }
 export function currentDetail() {

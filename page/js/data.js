@@ -27,12 +27,14 @@ import { keepingPlace } from "./views/diff.js";
 import { renderDetail } from "./views/pull-detail.js";
 import { render } from "./views/render.js";
 import { toast } from "./views/toast.js";
+import { searchPulls } from "./search.js";
 
 let unwatchList = null,
   unwatchDetail = null,
   unwatchNotifs = null;
 export function watchCurrent() {
   if (!st.mcp) return;
+  searchPulls();
   if (!unwatchNotifs) {
     st.notifs.loading = true;
     unwatchNotifs = st.mcp.watchTool(
@@ -300,7 +302,7 @@ async function showNextOpenedLink() {
       );
   }
 }
-function mergeAvatars(av) {
+export function mergeAvatars(av) {
   if (!av) return;
   let changed = false;
   for (const [k, v] of Object.entries(av))

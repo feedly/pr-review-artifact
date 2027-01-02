@@ -9,6 +9,7 @@ import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getFileText } from "../server/github/file-text.mjs";
 import { getImageDataUri } from "../server/github/images.mjs";
+import { searchPullRequests } from "../server/tools/pull-list.mjs";
 
 const DEV_DIR = dirname(fileURLToPath(import.meta.url));
 const PAGE_DIR = join(DEV_DIR, "..", "page");
@@ -39,6 +40,10 @@ function serveMockedPage(port, fixturesDir) {
     }
     if (request.method === "POST" && path === "/file_text") {
       await answerFileText(request, response);
+      return;
+    }
+    if (request.method === "POST" && path === "/search_pulls") {
+      await answerSearch(request, response);
       return;
     }
     // A fixture that wasn't recorded answers 204, not 404, so prefetches of other PRs don't fill the console with errors.
@@ -88,6 +93,18 @@ async function answerImage(request, response) {
     const data_uri = await getImageDataUri(url);
     response.writeHead(200, { "content-type": "application/json" });
     response.end(JSON.stringify({ data_uri }));
+  } catch (error) {
+    response.writeHead(502).end(error.message);
+  }
+}
+
+// The repository has to be a followed one, as in the app.
+async function answerSearch(request, response) {
+  const args = JSON.parse((await request.toArray()).join(""));
+  try {
+    const page = await searchPullRequests(args);
+    response.writeHead(200, { "content-type": "application/json" });
+    response.end(JSON.stringify(page));
   } catch (error) {
     response.writeHead(502).end(error.message);
   }

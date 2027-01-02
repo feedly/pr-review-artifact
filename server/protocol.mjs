@@ -2,7 +2,7 @@
 import { createInterface } from "node:readline";
 import { TOOLS } from "./tools.mjs";
 
-const SERVER_VERSION = "1.12.0";
+const SERVER_VERSION = "1.13.0";
 
 export function serve() {
   createInterface({ input: process.stdin }).on("line", (line) => {

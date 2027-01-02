@@ -1,6 +1,15 @@
 import { ONE_CLICK_APPROVE_SIZES } from "../config.js";
 import { $, ago, esc, keepingFocus } from "../util.js";
-import { isPullUnread, listKey, loadedPulls, repoOf, st } from "../state.js";
+import {
+  activeFilter,
+  currentSearch,
+  isPullUnread,
+  listKey,
+  loadedPulls,
+  repoOf,
+  st,
+  supportedSearch,
+} from "../state.js";
 import { isDenial } from "../data.js";
 import { errorText } from "../actions.js";
 import { icon } from "./icons.js";
@@ -18,8 +27,8 @@ import {
 } from "./components.js";
 
 export function visiblePulls(data) {
-  const q = st.query.trim().toLowerCase();
-  return loadedPulls(listKey(data.repo)).filter((p) => {
+  const loaded = loadedPulls(listKey(data.repo)).filter(matchesText);
+  return withFound(loaded).filter((p) => {
     const mine = p.author === data.viewer;
     const approvedByMe =
       p.reviews.some(
@@ -27,18 +36,25 @@ export function visiblePulls(data) {
       ) || st.approvedNow.has(`${data.repo}#${p.number}`);
     if (activeFilter() === "todo" && (mine || approvedByMe || p.is_draft))
       return false;
-    if (activeFilter() === "mine" && !mine) return false;
-    if (!q) return true;
-    return `${p.title} ${p.author} #${p.number} ${p.labels
-      .map((l) => l.name)
-      .join(" ")} ${p.head}`
-      .toLowerCase()
-      .includes(q);
+    return activeFilter() !== "mine" || mine;
   });
 }
-// Nothing is left to review on closed pull requests, so that filter only applies to the open ones.
-const activeFilter = () =>
-  st.listState === "closed" && st.filter === "todo" ? "all" : st.filter;
+function matchesText(p) {
+  const labels = p.labels.map((l) => l.name).join(" ");
+  return `${p.title} ${p.author} #${p.number} ${labels} ${p.head}`
+    .toLowerCase()
+    .includes(st.query.trim().toLowerCase());
+}
+// GitHub's search only knows whole words, so the loaded ones that match a part of a word, or a name, come with its results.
+function withFound(loaded) {
+  const found = currentSearch()?.pages.flat() ?? [];
+  const numbers = new Set(found.map((p) => p.number));
+  const others = loaded.filter((p) => !numbers.has(p.number));
+  // GitHub's order stays when nothing is added to it: a sort: in the search can ask for another one.
+  return others.length
+    ? [...found, ...others].sort((left, right) => right.number - left.number)
+    : found;
+}
 const LIST_FILTERS = {
   open: [
     ["all", "All"],
@@ -72,9 +88,9 @@ function renderListNow() {
     main.innerHTML = html + noRepoHtml();
     return;
   }
-  html += `<div class="bar"><input type="search" id="q" placeholder="Filter by title, author, label or #number" value="${esc(
+  html += `<div class="bar"><input type="search" id="q" placeholder="Search all pull requests, or author:, label:, #number" value="${esc(
     st.query
-  )}" aria-label="Filter pull requests">
+  )}" aria-label="Search pull requests">
     <div class="tabs" role="group" aria-label="Show">${LIST_FILTERS[
       st.listState
     ]
@@ -108,32 +124,50 @@ function renderListNow() {
     )}<div class="empty">The Claude app is still running an older github-prs server: quit and reopen the app. If this stays, run install.sh again.</div></div>`;
     return;
   }
+  if (currentSearch()?.isUnsupported) html += OUTDATED_SEARCH_NOTICE;
   const pulls = visiblePulls(data);
   html += `<div class="list ${st.density}">${listHead(pulls, repo)}`;
   html += pulls.length
     ? pulls.map((p) => row(p, data)).join("")
-    : `<div class="empty">Nothing here${
-        olderCursor(data) ? " among the pull requests loaded so far" : ""
-      }.</div>`;
+    : `<div class="empty">${emptyText(data)}</div>`;
   main.innerHTML = `${html}${loadOlder(data)}</div>`;
 }
+const OUTDATED_SEARCH_NOTICE = `<div class="notice"><b>Quit and reopen the Claude app</b>It is still running an older version of the local <code>github-prs</code> server, which can't search: only the pull requests loaded so far are filtered. If this message stays after a restart, run <code>install.sh</code> again.</div>`;
+function emptyText(data) {
+  const search = supportedSearch();
+  if (search?.loading) return `<span class="spin"></span> Searching on GitHub…`;
+  if (search && !search.error) return "No pull request matches.";
+  return `Nothing here${
+    olderCursor(data) ? " among the pull requests loaded so far" : ""
+  }.`;
+}
+// What Load more goes on from: the search, or the list.
+const shownPages = (data) =>
+  supportedSearch() ??
+  st.older[listKey(data.repo)] ?? { endCursor: data.end_cursor };
 // Missing with an older server, which answers with a single, longer page.
-const olderCursor = (data) =>
-  (st.older[listKey(data.repo)] ?? { endCursor: data.end_cursor }).endCursor;
+const olderCursor = (data) => shownPages(data).endCursor;
 function loadOlder(data) {
-  if (!olderCursor(data) || !st.mcp || st.hostDown) return "";
-  const { loading, error } = st.older[listKey(data.repo)] ?? {};
+  const { endCursor, loading, error } = shownPages(data);
+  if (!st.mcp || st.hostDown || !(endCursor || error)) return "";
+  const isRetry = !!error && !endCursor;
   return `<div class="older">${
-    error ? `<span>${esc(errorText(error, "load more"))}</span>` : ""
+    error
+      ? `<span>${esc(
+          errorText(error, isRetry ? "search" : "load more")
+        )}</span>`
+      : ""
   }<button id="load-older" ${loading ? "disabled" : ""}>${
-    loading ? `<span class="spin"></span> Loading…` : "Load more"
+    loading
+      ? `<span class="spin"></span> Loading…`
+      : isRetry
+      ? "Try again"
+      : "Load more"
   }</button></div>`;
 }
 function listHead(pulls, repo) {
-  const counts = ["open", "closed"]
-    .map((state) => st.lists[listKey(repo, state)])
-    .filter((entry) => entry?.data?.counts)
-    .sort((left, right) => right.at - left.at)[0]?.data.counts;
+  const found = supportedSearch()?.counts;
+  const counts = found ? withLoadedMatches(found, pulls) : newestCounts(repo);
   const tab = (state, text) =>
     `<button data-list-state="${state}" aria-pressed="${
       st.listState === state
@@ -142,14 +176,7 @@ function listHead(pulls, repo) {
         ? `<span class="count-n">${counts[state].toLocaleString("en")}</span>`
         : ""
     }</button>`;
-  const loaded = loadedPulls(listKey(repo)).length;
-  const shown = !pulls
-    ? ""
-    : pulls.length < loaded
-    ? `${pulls.length} shown`
-    : counts && pulls.length < counts[st.listState]
-    ? `newest ${pulls.length}`
-    : "";
+  const shown = pulls ? shownText(pulls, repo, counts) : "";
   return `<div class="list-head"><div class="states" role="group" aria-label="State">${tab(
     "open",
     "Open"
@@ -157,6 +184,28 @@ function listHead(pulls, repo) {
     "closed",
     "Closed"
   )}</div><span class="mut">${shown}</span>${densitySwitch()}</div>`;
+}
+// The loaded ones that only the page matched are not in GitHub's count.
+const withLoadedMatches = (counts, pulls) => ({
+  ...counts,
+  [st.listState]: Math.max(counts[st.listState], pulls?.length ?? 0),
+});
+const newestCounts = (repo) =>
+  ["open", "closed"]
+    .map((state) => st.lists[listKey(repo, state)])
+    .filter((entry) => entry?.data?.counts)
+    .sort((left, right) => right.at - left.at)[0]?.data.counts;
+function shownText(pulls, repo, counts) {
+  const search = supportedSearch();
+  if (search?.loading && !search.pages.length)
+    return `<span class="spin"></span> Searching…`;
+  if (search)
+    return search.endCursor ? `first ${pulls.length}` : `${pulls.length} found`;
+  if (pulls.length < loadedPulls(listKey(repo)).length)
+    return `${pulls.length} shown`;
+  return counts && pulls.length < counts[st.listState]
+    ? `newest ${pulls.length}`
+    : "";
 }
 function densitySwitch() {
   const button = (density, iconName, text) =>

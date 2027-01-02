@@ -25,12 +25,22 @@ First check that the code is needed. The repositories, and the kinds of files wi
 4. Try it in the browser pane against recorded pull requests, as "Changing the page" in `CLAUDE.md` says. The recordings hold real code and stay out of the repository.
 5. Bump the version in the signature of `page/index.html`, then run the format and lint commands of `CLAUDE.md`.
 6. Keep `README.md` and `CLAUDE.md` true when a behavior they describe changes.
-7. Commit. Leave out the names of their company, repositories and teammates, the link to their artifact, and anything from the recordings: the code can be read by others.
+7. Commit, after the check below.
+
+### Keep private details out
+
+Anyone may read this repository, its branches, its commit messages and its pull requests, and what was pushed once can stay readable after it is deleted. Do this check yourself before every push, without waiting to be asked: the person shouldn't have to think of it.
+
+- **Never in it:** the names of their company, repositories, teammates, teams and customers; logins and email addresses; titles, numbers, branches or code of their pull requests; links to their artifact, chats or internal tools; paths with their user name; tokens; anything from the recordings, screenshots included. In examples, write `owner/name` and `someone`.
+- **Fine to share:** a preference about the page, such as a color, a default, a shortcut or an order. Others may like it too.
+- **Theirs alone:** which repositories they follow and the paths of their kinds of files. These are settings, kept on their computer. If a change needs such a value, make it a setting rather than writing it in the code.
+
+Read the whole diff, the commit messages and the author's email address (`git log --format='%an <%ae>%n%B' <original>/<default branch>..HEAD`, then `git diff <original>/<default branch>...HEAD`), and look at each new image. Then search them for the owner and name of each repository they follow (`node $PRR/dev/call-tool.mjs list_repos`), their own login (`gh api user --jq .login`) and the logins in the recordings. Fix what you find before the push. If something private was already pushed, tell them at once: it takes more than a new commit to remove it.
 
 ## Put it in their artifact
 
 1. Show `git diff --stat` and what changed on screen, and ask before replacing the artifact they use.
-2. Push the branch, so that what is published can always be found again.
+2. Check again that it holds nothing private (Keep private details out), then push the branch, so that what is published can always be found again.
 3. Follow Update in `$PRR/.claude/skills/install-pr-review-artifact/SKILL.md`, from "Find their artifact", without pulling another branch over this one. Put the branch and the commit in the label of the published version.
 4. They check it in the desktop app, the only place where it reaches GitHub.
 
@@ -41,7 +51,7 @@ To go back, check out the commit in the label of an earlier version and publish 
 Only when they ask. A pull request to the original repository can be read by everyone who has access to it.
 
 1. Bring the branch up to date with the original's default branch, and keep it to one subject.
-2. Read the whole diff once more for names, links and content that are theirs alone.
+2. Do the check of Keep private details out again, on the whole branch and on the title and description.
 3. Show them the title and the description, then open it with `gh pr create`.
 
 ## Get the latest version later
