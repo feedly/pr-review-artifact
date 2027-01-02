@@ -22,6 +22,8 @@ window.claude = {
         if (window.mockUploadError) throw { code: "tool_error", message: window.mockUploadError };
         return { payload: { url: `https://github.com/user-attachments/assets/${crypto.randomUUID()}` } };
       }
+      if (tool === "list_pull_requests" && args.query)
+        return { payload: await realSearch(args) };
       if (tool === "get_image") return { payload: await localImage(args) };
       if (tool === "wait_for_opened_link")
         return { payload: { pull: await nextOpenedLink(args) } };
@@ -63,6 +65,17 @@ async function localImage(args) {
     body: JSON.stringify(args),
   });
   if (!response.ok) throw { code: "tool_error", message: "No image" };
+  return response.json();
+}
+
+// Real too, since no recording can answer any text. Set window.mockOldServer to act as a server that can't search.
+async function realSearch(args) {
+  if (window.mockOldServer) return fixtureFor("list_pull_requests", args);
+  const response = await fetch("/search_pulls", {
+    method: "POST",
+    body: JSON.stringify(args),
+  });
+  if (!response.ok) throw { code: "tool_error", message: await response.text() };
   return response.json();
 }
 

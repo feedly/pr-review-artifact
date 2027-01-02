@@ -46,6 +46,8 @@ export const REPO_SUGGESTIONS_CACHE = {
 export const EXPAND_LINES = 20;
 // GitHub's Markdown API takes up to 400 KB at once.
 export const HIGHLIGHT_BATCH_MAX_CHARS = 150_000;
+// How long the typing stops before the search goes to GitHub.
+export const SEARCH_TYPING_PAUSE_MS = 300;
 // How often the page asks GitHub whether what is on screen changed. It costs 1 of the 5,000 points of an hour.
 export const CHANGES_CHECK_SECONDS = 10;
 // With a server too old for that check, what is on screen is loaded again this often.

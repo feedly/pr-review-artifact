@@ -22,6 +22,7 @@ When you review pull requests every day, the small things add up.
 ![The list of pull requests: the repositories are one click apart at the top, the small pull requests can be approved from the list, and faces show who wrote and who reviewed each one.](docs/list-access.webp)
 
 - **Big or small, at a glance.** The list shows sizes from XS to XL. Approve the small ones without opening them; the large ones ask you to confirm.
+- **Search like on GitHub.** The search box covers every pull request, open or closed, and takes `author:`, `label:` and the rest.
 - **No waiting.** A pull request you already opened shows at once, then updates by itself. Handy when you go back and forth between two of them.
 - **Less is more.** Only what a review needs is on the page.
 

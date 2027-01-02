@@ -6,6 +6,7 @@ import {
 } from "./config.js";
 import { isDenial, listArguments, onDetail, onList, onNotifs } from "./data.js";
 import { currentDetail, listKey, repoOf, st } from "./state.js";
+import { refreshSearch } from "./search.js";
 import { payloadOf } from "./util.js";
 import { renderClaudeChat } from "./views/claude-chat.js";
 import { renderFresh, renderTop } from "./views/top-bar.js";
@@ -109,6 +110,7 @@ async function reloadIfOld({ entry, reload }) {
 // A merge moves a pull request from one list to the other, so both follow; the one on screen goes first.
 async function reloadLists(repo, shownState) {
   const isReloaded = await reloadList(repo, shownState);
+  refreshSearch();
   const otherState = shownState === "open" ? "closed" : "open";
   if (st.lists[listKey(repo, otherState)]?.data) reloadList(repo, otherState);
   return isReloaded;
